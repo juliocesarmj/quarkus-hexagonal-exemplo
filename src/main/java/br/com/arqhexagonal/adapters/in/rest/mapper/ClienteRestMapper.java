@@ -6,6 +6,6 @@ import br.com.arqhexagonal.domain.model.Cliente;
 public class ClienteRestMapper {
 	
 	public static ClienteResponse toResponse(Cliente cliente) {
-		return new ClienteResponse(cliente.nome());
+		return new ClienteResponse(cliente.id(), cliente.nome());
 	}
 }

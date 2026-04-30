@@ -2,7 +2,7 @@ package br.com.arqhexagonal.adapters.out.persistence.repository;
 
 import java.util.Optional;
 
-import br.com.arqhexagonal.adapters.out.persistence.mapper.ClienteVOMapper;
+import br.com.arqhexagonal.adapters.out.persistence.mapper.ClienteEntityMapper;
 import br.com.arqhexagonal.domain.model.Cliente;
 import br.com.arqhexagonal.domain.ports.out.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -18,6 +18,6 @@ public class ClienteRepositoryJpaAdapter implements ClienteRepository {
 
 	@Override
 	public Optional<Cliente> buscarPorId(Long id) {
-		return clientePanacheRepository.findByIdOptional(id).map(ClienteVOMapper::toDomain);
+		return clientePanacheRepository.findByIdOptional(id).map(ClienteEntityMapper::toDomain);
 	}
 }

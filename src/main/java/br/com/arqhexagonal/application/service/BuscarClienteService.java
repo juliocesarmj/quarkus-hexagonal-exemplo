@@ -1,5 +1,6 @@
 package br.com.arqhexagonal.application.service;
 
+import br.com.arqhexagonal.domain.exception.ClienteNaoEncontradoException;
 import br.com.arqhexagonal.domain.model.Cliente;
 import br.com.arqhexagonal.domain.ports.in.BuscarClienteUseCase;
 import br.com.arqhexagonal.domain.ports.out.ClienteRepository;
@@ -15,7 +16,7 @@ public class BuscarClienteService implements BuscarClienteUseCase {
 	}
 
 	@Override
-	public Cliente executar(Long id) {
+	public Cliente buscarPorId(Long id) {
 		return clienteRepository.buscarPorId(id).orElseThrow(() -> new ClienteNaoEncontradoException("Cliente nao encontrado"));
 	}
 }

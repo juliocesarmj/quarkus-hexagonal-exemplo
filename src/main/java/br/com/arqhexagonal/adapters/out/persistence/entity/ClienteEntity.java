@@ -10,7 +10,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "tb_clientes")
-public class ClienteVO {
+public class ClienteEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -46,7 +46,7 @@ public class ClienteVO {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		ClienteVO other = (ClienteVO) obj;
+		ClienteEntity other = (ClienteEntity) obj;
 		return Objects.equals(id, other.id);
 	}
 }
