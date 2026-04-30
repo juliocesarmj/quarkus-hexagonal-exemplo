@@ -2,7 +2,7 @@ package br.com.arqhexagonal.adapters.in.rest;
 
 import br.com.arqhexagonal.adapters.in.rest.dto.ClienteResponse;
 import br.com.arqhexagonal.adapters.in.rest.mapper.ClienteRestMapper;
-import br.com.arqhexagonal.domain.ports.in.BuscarClienteUseCase;
+import br.com.arqhexagonal.domain.ports.in.ClienteUseCase;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -15,9 +15,9 @@ import jakarta.ws.rs.core.MediaType;
 @ApplicationScoped
 public class ClienteResource {
 	
-	private final BuscarClienteUseCase useCase;
+	private final ClienteUseCase useCase;
 
-	public ClienteResource(BuscarClienteUseCase useCase) {
+	public ClienteResource(ClienteUseCase useCase) {
 	    this.useCase = useCase;
 	}
 	
